@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "longevity-indicator"
+version = "0.3.0"
+description = "Research implementation of a mortality-equivalent age with intervention scenarios"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+calibration = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.10"]
+
+[project.scripts]
+longevity-indicator = "longevity_indicator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,59 @@
+{
+  "note": "Synthetic person for testing. Not real data.",
+  "birth_date": "1970-06-15",
+  "assessment_date": "2026-12-17",
+  "sex": "M",
+  "smoker": false,
+  "sbp_mmhg": 128,
+  "sbp_readings": 14,
+  "total_cholesterol_mg_dl": 215,
+  "hdl_cholesterol_mg_dl": 48,
+  "lab_date": "2026-11-30",
+  "albumin_g_dl": 4.5,
+  "creatinine_mg_dl": 1.0,
+  "glucose_mg_dl": 92,
+  "crp_mg_l": 1.2,
+  "lymphocyte_pct": 30,
+  "mcv_fl": 90,
+  "rdw_pct": 13.0,
+  "alkaline_phosphatase_u_l": 70,
+  "white_cells_per_mm3": 6200,
+  "scenarios": [
+    {
+      "name": "Mediterranean diet",
+      "strategy": {
+        "mediterranean_diet": 1
+      }
+    },
+    {
+      "name": "Moderate-intensity statin",
+      "strategy": {
+        "statin": "moderate"
+      }
+    },
+    {
+      "name": "Weight loss 5 kg",
+      "strategy": {
+        "weight_loss_kg": 5
+      }
+    },
+    {
+      "name": "Diet, weight loss 5 kg and moderate statin",
+      "strategy": {
+        "mediterranean_diet": 1,
+        "weight_loss_kg": 5,
+        "statin": "moderate"
+      }
+    },
+    {
+      "name": "Fitness +1 MET",
+      "strategy": {
+        "fitness_met": 1
+      }
+    }
+  ],
+  "triglycerides_mg_dl": 120,
+  "weight_kg": 84,
+  "height_cm": 176,
+  "waist_cm": 96
+}

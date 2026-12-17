@@ -1,0 +1,39 @@
+{
+  "note": "Synthetic woman for testing. Not real data.",
+  "birth_date": "1965-03-02",
+  "assessment_date": "2026-12-17",
+  "sex": "F",
+  "smoker": true,
+  "sbp_mmhg": 124,
+  "sbp_readings": 14,
+  "total_cholesterol_mg_dl": 228,
+  "hdl_cholesterol_mg_dl": 62,
+  "lab_date": "2026-11-30",
+  "albumin_g_dl": 4.5,
+  "creatinine_mg_dl": 1.0,
+  "glucose_mg_dl": 92,
+  "crp_mg_l": 1.2,
+  "lymphocyte_pct": 30,
+  "mcv_fl": 90,
+  "rdw_pct": 13.0,
+  "alkaline_phosphatase_u_l": 70,
+  "white_cells_per_mm3": 6200,
+  "scenarios": [
+    {
+      "name": "Quit smoking",
+      "strategy": {
+        "quit_smoking": true
+      }
+    },
+    {
+      "name": "Moderate-intensity statin",
+      "strategy": {
+        "statin": "moderate"
+      }
+    }
+  ],
+  "triglycerides_mg_dl": 120,
+  "weight_kg": 68,
+  "height_cm": 164,
+  "waist_cm": 84
+}

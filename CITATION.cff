@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "longevity-indicator: a mortality-equivalent age with intervention scenarios"
+type: software
+authors:
+  - family-names: Mazzieri
+    given-names: Mauro
+version: 0.3.0
+license: Apache-2.0
+date-released: 2026-12-17
