@@ -7,6 +7,6 @@ from .model import equivalent_age, evaluate, h_ref, life_expectancy, relative_ri
 from .phenoage import phenoage
 from .validation import InputError, parse_person
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 __all__ = ["equivalent_age", "evaluate", "h_ref", "life_expectancy", "relative_risk",
            "phenoage", "InputError", "parse_person", "__version__"]

@@ -1,0 +1,31 @@
+{
+  "note": "Template: copy to a file ending in .local.json (ignored by git), fill in, delete the optional fields you do not have. Units are in the field names.",
+  "birth_date": "YYYY-MM-DD",
+  "assessment_date": "YYYY-MM-DD (optional, default today)",
+  "sex": "M or F",
+  "smoker": false,
+  "sbp_mmhg": 0,
+  "sbp_readings": 1,
+  "dbp_mmhg": 0,
+  "total_cholesterol_mg_dl": 0,
+  "hdl_cholesterol_mg_dl": 0,
+  "ldl_cholesterol_mg_dl": 0,
+  "triglycerides_mg_dl": 0,
+  "weight_kg": 0,
+  "height_cm": 0,
+  "waist_cm": 0,
+  "lab_date": "YYYY-MM-DD or YYYY-MM",
+  "albumin_g_dl": 0,
+  "creatinine_mg_dl": 0,
+  "glucose_mg_dl": 0,
+  "crp_mg_l": 0,
+  "lymphocyte_pct": 0,
+  "mcv_fl": 0,
+  "rdw_pct": 0,
+  "alkaline_phosphatase_u_l": 0,
+  "white_cells_per_mm3": 0,
+  "scenarios": [
+    {"name": "Moderate-intensity statin", "strategy": {"statin": "moderate"}},
+    {"name": "Weight loss 5 kg", "strategy": {"weight_loss_kg": 5}}
+  ]
+}

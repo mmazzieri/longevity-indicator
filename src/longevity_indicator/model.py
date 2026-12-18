@@ -91,6 +91,8 @@ def relative_risk(person, strategy: dict | None = None, rng: random.Random | Non
         out = 0.0
         for k, (b, g) in coef[cause].items():
             beta = b + g * (x - 60) / 5
+            if beta * b < 0:  # the age interaction may not reverse the sign of the main effect
+                beta = 0.0    # (reverse causation at old ages; see docs/METHOD.md section 7)
             if k == "smoking":  # reference population is a mix of smokers and non-smokers
                 p = ref["smoking"]
                 out += beta * z["smoking"] - math.log(1 - p + p * math.exp(beta))

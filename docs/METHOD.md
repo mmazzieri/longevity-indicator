@@ -10,13 +10,13 @@ with sustained treatments, not a regression problem.
 
 ## 2. Indicator
 
-Let h_ref(a) be the mortality hazard of the reference population at age a (ISTAT life tables,
-men, Italy) and h_i(t) the hazard estimated for the profile. The indicator is the
+Let h_ref(a) be the mortality hazard of the reference population at age a (ISTAT life tables
+for the person's sex, Italy) and h_i(t) the hazard estimated for the profile. The indicator is the
 **mortality-equivalent age**
 
     L_i(t) = h_ref^{-1}( h_i(t) ),
 
-the age at which the average man of the reference population has the same hazard. Residual life
+the age at which the average man or woman of the reference population has the same hazard. Residual life
 expectancy e_i(t) = integral of the survival function is reported alongside.
 
 Under a Gompertz law (h proportional to exp(beta * a), beta about 0.085-0.09 per year in adults),
@@ -27,7 +27,7 @@ Published effect sizes are therefore directly readable on the indicator's scale.
 
     h_i(x) = h_ref(x) * [ f(x) * RR_cvd(x) + (1 - f(x)) * RR_noncvd(x) ] * RR_all(x)
 
-- **h_ref**: ISTAT 2021 life table, men, ages 40-105, log-linear interpolation of the hazard
+- **h_ref**: ISTAT 2021 life tables, men and women, ages 40-105, log-linear interpolation of the hazard
   centred on each one-year interval, Gompertz extrapolation beyond 105. Check: the residual life
   expectancy recomputed from q(x) matches the ISTAT values within 0.05 years at ages 40-80
   (unit test).
@@ -99,12 +99,18 @@ LDL-C (B), Mediterranean diet (A, PREDIMED, Spanish high-risk population), quitt
 - **Methods for what-if questions**: parametric g-formula, target-trial emulation, Mendelian
   randomisation, life-table microsimulation.
 
-## 7. Known simplifications (version 0.2)
+## 7. Known simplifications (version 0.4)
+
+- LIFE-CVD2 age interactions are linear; extrapolated to old ages they reverse the sign of
+  some effects (for men, higher systolic pressure would lower non-cardiovascular mortality
+  after about 69). Such reversals reflect reverse causation, not a protective effect, so the
+  effect is set to zero from the age at which it would change sign.
 
 - LIFE-CVD2 coefficients are applied at attained age rather than at entry age, and to
   cardiovascular death rather than to cardiovascular events; no regional recalibration.
 - Body weight and waist circumference are not in the model, so overweight profiles with
   acceptable blood pressure and lipids look better than they should.
+- Diastolic pressure is not used.
 - Statin LDL-C reduction is computed on baseline LDL-C even when weight loss also lowers it
   (small overlap).
 - Adiposity is not a status variable: the non-CVD effect of excess weight (for example on
@@ -113,7 +119,14 @@ LDL-C (B), Mediterranean diet (A, PREDIMED, Spanish high-risk population), quitt
   and assumed mean cholesterol values.
 - The 2021 reference tables still contain COVID-19 excess mortality.
 
-## 8. Limits
+## 8. Cross-check with a clock refitted on public data
+
+`calibration/` refits the PhenoAge construction on NHANES 1999-2006 with mortality to 2019
+and validates it on 2007-2010; method, results and calibration table are in
+`calibration/README.md`. The report prints this clock next to PhenoAge. A large gap between
+the two flags a result that depends on the choice of coefficients.
+
+## 9. Limits
 
 1. **Causality**: most lifestyle effects are observational; scenarios answer "how much would the
    risk change if the association were causal and transportable".
@@ -123,18 +136,11 @@ LDL-C (B), Mediterranean diet (A, PREDIMED, Spanish high-risk population), quitt
    the outcome is dominated by the intrinsic randomness of the event.
 4. **Clocks as outcomes**: moving a biological clock does not prove a reduction in risk.
 
-## 9. Roadmap
+## 10. Roadmap
 
 - v0.2 (done): women; causal graph with LDL-C and SBP mediators; weight loss; statin
   intensities; quitting smoking; Friedewald LDL-C.
-- v0.3: own clinical clock trained on NHANES with linked mortality (public data), comparison with
-  PhenoAge; external validation of calibration and discrimination; glucose and fitness as
-  mediators; adherence curves.
-
-
-## 8. Cross-check with a clock refitted on public data
-
-`calibration/` refits the PhenoAge construction on NHANES 1999-2006 with mortality to 2019
-and validates it on 2007-2010; method, results and calibration table are in
-`calibration/README.md`. The report prints this clock next to PhenoAge. A large gap between
-the two flags a result that depends on the choice of coefficients.
+- v0.3 (done): clinical clock refitted on NHANES with linked mortality, compared with PhenoAge on
+  held-out cycles.
+- Next: newer ISTAT life table; sex-specific share of cardiovascular deaths; adiposity as a
+  status variable; glucose and fitness as mediators; adherence curves.

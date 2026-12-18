@@ -49,7 +49,8 @@ def build_report(person, scenarios=(), n_draws: int = 2000, seed: int = 1) -> st
         w(f"Warning: {warning}.")
     if scenarios:
         w("")
-        w("Scenarios: equivalent age in 5 years and residual life expectancy from today (80% intervals)")
+        w("Scenarios: equivalent age in 5 years and residual life expectancy from today (80% intervals); "
+          "the gain is the change in median residual life expectancy against no change")
         base_age, base_exp = evaluate(person, horizon=5, n_draws=n_draws, seed=seed)
         w(f"- unchanged: {base_age.median:.1f} ({base_age.low:.1f}-{base_age.high:.1f}); "
           f"{base_exp.median:.1f} ({base_exp.low:.1f}-{base_exp.high:.1f})")

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+- LIFE-CVD2 age interactions no longer reverse the sign of an effect at old ages (for men, higher systolic pressure lowered non-cardiovascular mortality after about 69, which flattened the effect of blood pressure on life expectancy).
+- Unit conversion table, guide to reading the output and a fill-in template in the README; warning for CRP below 1 mg/L (possible mg/dL value).
+- Diastolic pressure accepted and ignored with a warning; `lab_date` may be year and month.
+- METHOD.md updated for both sexes and renumbered.
+
 ## 0.3.0
 - Clinical clock refitted on public NHANES 1999-2010 data with linked mortality, validated on held-out cycles; printed next to PhenoAge as a cross-check (`calibration/`).
 - Continuous integration on Python 3.10-3.13, with tests of the calibration code on synthetic data.

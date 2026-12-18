@@ -31,9 +31,33 @@ longevity-indicator examples/synthetic_person.json
 Without installing: `PYTHONPATH=src python -m longevity_indicator examples/synthetic_person.json`
 (Windows PowerShell: `$env:PYTHONPATH="src"; python -m longevity_indicator examples\synthetic_person.json`).
 
-To try your own values, copy an example to a file whose name ends in `.local.json`
-(ignored by git) and edit it. Option `--draws N` sets the number of Monte Carlo draws
+To try your own values, copy [examples/template.json](examples/template.json) to a file whose
+name ends in `.local.json` (ignored by git), fill it in and delete the optional fields you do not have. Option `--draws N` sets the number of Monte Carlo draws
 (default 2000).
+
+### Converting units from a laboratory report
+
+| Report gives | Field expects | Conversion |
+|---|---|---|
+| CRP in mg/dL | `crp_mg_l` | multiply by 10 (0.25 mg/dL = 2.5 mg/L) |
+| White cells in 10^3/µL or 10^9/L | `white_cells_per_mm3` | multiply by 1000 (6.8 = 6800) |
+| Cholesterol (total, HDL, LDL) in mmol/L | `..._mg_dl` | multiply by 38.67 |
+| Triglycerides in mmol/L | `triglycerides_mg_dl` | multiply by 88.57 |
+| Glucose in mmol/L | `glucose_mg_dl` | multiply by 18.02 |
+| Creatinine in µmol/L | `creatinine_mg_dl` | divide by 88.4 |
+| Albumin in g/L | `albumin_g_dl` | divide by 10 |
+
+Low CRP values in mg/dL pass the range check, so the program warns for any CRP below 1 mg/L.
+
+### Reading the output
+
+- **Mortality-equivalent age**: the age at which the average Italian man or woman has the same
+  mortality hazard today.
+- **Residual life expectancy**: compared with the average person of the same sex and age.
+- **Scenarios**: equivalent age 5 years from now with and without the strategy, residual life
+  expectancy from today, and the **gain**: the change in median residual life expectancy against
+  no change. Each scenario carries the weakest evidence grade on its causal path.
+- All figures come with 80% intervals.
 
 ### Common errors
 
@@ -61,8 +85,9 @@ numeric field carries its unit in its name.
 | `total_cholesterol_mg_dl`, `hdl_cholesterol_mg_dl` | mg/dL | yes |
 | `ldl_cholesterol_mg_dl`, `triglycerides_mg_dl` | mg/dL | one of them for statin scenarios (LDL-C is otherwise estimated with Friedewald) |
 | `weight_kg`, `height_cm`, `waist_cm` | kg, cm | optional, reported only |
-| `lab_date` | ISO date of the blood test | recommended |
+| `lab_date` | date of the blood test, `YYYY-MM-DD` or `YYYY-MM` | recommended |
 | `albumin_g_dl`, `creatinine_mg_dl`, `glucose_mg_dl`, `crp_mg_l`, `lymphocyte_pct`, `mcv_fl`, `rdw_pct`, `alkaline_phosphatase_u_l`, `white_cells_per_mm3` | as named | for PhenoAge only; all nine or none is used |
+| `dbp_mmhg` | mmHg | optional, accepted but not used by the model |
 | `scenarios` | list of `{"name", "strategy": {key: value}}` | optional |
 
 Strategy keys: `statin` (`"moderate"` or `"high"`), `antihypertensive_sbp_mmhg`, `weight_loss_kg`,

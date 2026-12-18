@@ -77,7 +77,8 @@ def parse_person(data: dict) -> Person:
     """Validate a raw input dictionary and return a Person, or raise InputError listing every problem."""
     errors, warnings = [], []
     known = set(REQUIRED_FIELDS) | set(OPTIONAL_FIELDS) | set(PHENOAGE_FIELDS) | {
-        "birth_date", "assessment_date", "sex", "smoker", "sbp_readings", "lab_date", "scenarios", "note"}
+        "birth_date", "assessment_date", "sex", "smoker", "sbp_readings", "lab_date", "scenarios", "note",
+        "dbp_mmhg"}
     unknown = sorted(k for k in data if k not in known and not k.startswith("_"))
     if unknown:
         errors.append(f"unknown fields (typo or wrong unit suffix?): {', '.join(unknown)}")
@@ -123,12 +124,22 @@ def parse_person(data: dict) -> Person:
 
     if data.get("lab_date") and when is not None:
         try:
-            lab_age = (when - _dt.date.fromisoformat(str(data["lab_date"]))).days / 365.2425
+            lab_str = str(data["lab_date"])
+            if len(lab_str) == 7:  # year and month only: take the 15th
+                lab_str += "-15"
+            lab_age = (when - _dt.date.fromisoformat(lab_str)).days / 365.2425
             if lab_age > MAX_LAB_AGE_YEARS:
                 warnings.append(f"laboratory values are {lab_age:.1f} years old: the result describes "
                                 "the past, not the present")
         except ValueError:
-            errors.append("lab_date must be an ISO date")
+            errors.append("lab_date must be an ISO date (YYYY-MM-DD) or year and month (YYYY-MM)")
+
+    if data.get("dbp_mmhg") is not None:
+        warnings.append("dbp_mmhg (diastolic pressure) is accepted but not used by the model")
+    crp = data.get("crp_mg_l")
+    if isinstance(crp, (int, float)) and crp < 1:
+        warnings.append(f"crp_mg_l = {crp}: values below 1 are normal in mg/L, but if the report gives "
+                        "CRP in mg/dL multiply by 10")
 
     ldl, tg = optional["ldl_cholesterol_mg_dl"], optional["triglycerides_mg_dl"]
     if ldl is None and tg is not None and hdl is not None and tc is not None:

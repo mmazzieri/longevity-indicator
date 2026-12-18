@@ -166,3 +166,39 @@ def test_clinical_clock_close_to_phenoage_and_monotone():
     worse = dict(labs, rdw_pct=15.0, crp_mg_l=8.0)
     assert clinical_age(worse, 50) > own
     assert clinical_age({**labs, "rdw_pct": None}, 50) is None
+
+
+def _person(**kw):
+    from longevity_indicator.validation import parse_person
+    base = {"birth_date": "1968-03-12", "assessment_date": "2026-12-18", "sex": "M", "smoker": False,
+            "sbp_mmhg": 138, "total_cholesterol_mg_dl": 228, "hdl_cholesterol_mg_dl": 46}
+    base.update(kw)
+    out = parse_person(base)
+    return out
+
+
+def test_higher_blood_pressure_never_lowers_risk_at_any_age():
+    from longevity_indicator.model import relative_risk
+    low = _person(sbp_mmhg=118); high = _person(sbp_mmhg=158)
+    low = low[0] if isinstance(low, tuple) else low
+    high = high[0] if isinstance(high, tuple) else high
+    r_low, r_high = relative_risk(low), relative_risk(high)
+    for x in range(59, 100, 5):
+        assert r_high(x) >= r_low(x) - 1e-12
+
+
+def test_higher_blood_pressure_shortens_life_expectancy():
+    from longevity_indicator.model import evaluate
+    p1 = _person(sbp_mmhg=128); p2 = _person(sbp_mmhg=148)
+    p1 = p1[0] if isinstance(p1, tuple) else p1
+    p2 = p2[0] if isinstance(p2, tuple) else p2
+    assert evaluate(p1, n_draws=2)[1].point - evaluate(p2, n_draws=2)[1].point > 0.3
+
+
+def test_diastolic_accepted_and_year_month_lab_date():
+    from longevity_indicator.validation import parse_person
+    out = parse_person({"birth_date": "1968-03-12", "assessment_date": "2026-12-18", "sex": "M",
+                        "smoker": False, "sbp_mmhg": 138, "dbp_mmhg": 86, "lab_date": "2026-10",
+                        "total_cholesterol_mg_dl": 228, "hdl_cholesterol_mg_dl": 46, "crp_mg_l": 0.25})
+    text = repr(out)
+    assert "dbp_mmhg" in text and "multiply by 10" in text

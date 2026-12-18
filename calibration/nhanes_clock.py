@@ -93,6 +93,7 @@ def gompertz_grad(theta, X, t, d):
 
 
 def fit(X, t, d):
+    np.seterr(over="ignore", invalid="ignore")  # transient overflow during line search
     mu, sd = X.mean(0), X.std(0)
     Z = (X - mu) / sd
     theta0 = np.r_[math.log(d.sum() / t.sum()), math.log(0.005), np.zeros(Z.shape[1])]
